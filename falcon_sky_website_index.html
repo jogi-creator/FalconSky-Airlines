@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FalconSky Airlines</title>
+  <meta name="description" content="FalconSky Airlines - Fly with comfort, safety and style." />
+  <style>
+    :root{
+      --brand-green: #0F7103; /* primary brand green (from logo) */
+      --brand-red: #BD020C;   /* accent red (logo) */
+      --brand-sky: #7F9BB8;   /* soft sky/blue background */
+      --muted: #666;
+      --max-width: 1100px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg, #eef3f9 0%, #ffffff 100%);color:#222}
+    .container{max-width:var(--max-width);margin:0 auto;padding:24px}
+
+    /* Header */
+    header{background:linear-gradient(90deg, rgba(127,155,184,0.08), rgba(15,113,3,0.03));backdrop-filter: blur(4px)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{height:48px;width:auto}
+    .brand h1{margin:0;font-size:20px;color:var(--brand-green);letter-spacing:0.4px}
+
+    nav ul{list-style:none;margin:0;padding:0;display:flex;gap:18px;align-items:center}
+    nav a{color:#1b1b1b;text-decoration:none;font-weight:600}
+    .btn{background:var(--brand-green);color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+    .btn.outline{background:transparent;border:2px solid var(--brand-green);color:var(--brand-green)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:44px 0}
+    .hero-left h2{font-size:36px;margin:0 0 12px}
+    .hero-left p{color:var(--muted);margin:0 0 20px;line-height:1.5}
+    .features{display:flex;gap:12px;margin-top:18px}
+    .chip{padding:8px 12px;border-radius:12px;background:#fff;box-shadow:0 4px 18px rgba(5,20,40,0.04);display:inline-flex;align-items:center;gap:8px}
+
+    /* Booking card */
+    .card{background:linear-gradient(180deg,#fff,#f9fbfe);padding:18px;border-radius:14px;box-shadow:0 8px 30px rgba(20,40,80,0.06)}
+    .form-row{display:flex;gap:8px;margin-bottom:10px}
+    .form-row input,.form-row select{flex:1;padding:10px;border-radius:8px;border:1px solid #e6ecf3}
+    .search-btn{width:100%;padding:12px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--brand-green),#60a84a);color:#fff;font-weight:800}
+
+    /* Info sections */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0}
+    .stat{background:#fff;padding:18px;border-radius:12px;text-align:center;box-shadow:0 6px 20px rgba(20,40,80,0.04)}
+    .stat h3{margin:8px 0 0}
+    .fleet {display:flex;gap:12px;flex-wrap:wrap}
+    .plane{flex:1 1 220px;background:#fff;padding:14px;border-radius:12px}
+
+    /* Footer */
+    footer{margin-top:36px;padding:28px 0;border-top:1px solid #eef2f6}
+    .footer-grid{display:flex;justify-content:space-between;gap:18px;align-items:center}
+
+    /* Responsive */
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .hero-right{order:-1}
+      nav ul{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <!-- Put the provided logo file next to this HTML and name it "logo.png" or update the src below -->
+        <img src="logo.png" alt="FalconSky logo" />
+        <h1>FalconSky Airlines</h1>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#fleet">Fleet</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <a class="btn outline" href="#">Sign in</a>
+        <a class="btn" href="#">Book flight</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-left">
+        <h2>Fly Confidently. Fly FalconSky.</h2>
+        <p>Modern fleet · Friendly crew · Sustainable fares. Experience comfortable travel with on-time performance and thoughtful service. Book quickly, manage easily.</p>
+
+        <div class="features">
+          <div class="chip">✔︎ Flexible fares</div>
+          <div class="chip">✔︎ Extra-legroom</div>
+          <div class="chip">✔︎ Carbon offset options</div>
+        </div>
+
+        <div class="grid-3">
+          <div class="stat"><strong>4</strong><h3>Routes</h3></div>
+          <div class="stat"><strong>10+</strong><h3>Daily Flights</h3></div>
+          <div class="stat"><strong>97%</strong><h3>On-time</h3></div>
+        </div>
+      </div>
+
+      <aside class="hero-right">
+        <div class="card">
+          <h3 style="margin-top:0">Book a flight</h3>
+          <form>
+            <div class="form-row">
+              <input type="text" placeholder="From (Airport or city)" value="Muscat" />
+              <input type="text" placeholder="To (Airport or city)" value="Dubai" />
+            </div>
+            <div class="form-row">
+              <input type="date" />
+              <input type="date" />
+            </div>
+            <div class="form-row">
+              <select><option>1 Passenger</option></select>
+              <select><option>Economy</option></select>
+            </div>
+            <button class="search-btn">Search flights</button>
+          </form>
+          <p style="font-size:13px;color:var(--muted);margin-top:12px">Low fares guaranteed — book with confidence.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section id="fleet">
+      <h3>Our Fleet</h3>
+      <div class="fleet">
+        <div class="plane">
+          <h4>A320neo</h4>
+          <p class="muted">Comfortable single-aisle for short to medium haul.</p>
+        </div>
+        <div class="plane">
+          <h4>A321neo</h4>
+          <p class="muted">More seats, same efficiency — ideal for denser routes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h3>Contact & Support</h3>
+      <p>Questions? Email <a href="mailto:support@falconskyairlines.com">support@falconskyairlines.com</a> or call +968-XXXX-XXXX.</p>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div>&copy; FalconSky Airlines • All rights reserved</div>
+        <div style="color:var(--muted)">Follow us on social media</div>
+      </div>
+    </footer>
+  </main>
+
+  <!--
+    Notes for deployment:
+    1) Save this file as "index.html" and place the provided logo image in the same folder as "logo.png".
+    2) Colors in :root are matched to your attached logo (primary green, accent red, sky background). Edit variables if you want different shades.
+    3) To expand: add separate pages for destinations, manage booking, and a payment integration backend.
+  -->
+</body>
+</html>
